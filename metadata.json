@@ -1,0 +1,6 @@
+{
+  "name": "Правила сервера 304",
+  "description": "Единый свод правил сервера 304: главные запреты, порядок дуэлей и урегулирования грабежей, сетка городов, совет НАП-10 и система наказаний.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
