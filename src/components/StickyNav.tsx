@@ -1,4 +1,5 @@
 import { ArrowUpRight, FileDown, Search, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ALL_SEARCHABLE_RULES,
   FULL_RULES_PDF_FILENAME,
@@ -27,7 +28,16 @@ const ACCENT_DOT_TEXT: Record<RuleSearchItem['accent'], string> = {
 };
 
 export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const mobileInputRef = useRef<HTMLInputElement>(null);
+
   const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      mobileInputRef.current?.focus();
+    }
+  }, [mobileSearchOpen]);
 
   const matchingRules = normalizedQuery
     ? ALL_SEARCHABLE_RULES.filter((item) => {
@@ -44,15 +54,20 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
       })
     : [];
 
+  const handleCloseSearch = () => {
+    onSearchChange('');
+    setMobileSearchOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/90 bg-[#0F172A]/95 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Main single-row bar on desktop, compact primary row on mobile */}
-        <div className="flex h-14 items-center justify-between gap-4 sm:gap-6">
+        {/* Main single-row bar */}
+        <div className="flex h-14 items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Brand wordmark */}
           <a
             href="#top"
-            className="font-display text-lg font-bold tracking-wide text-white whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors"
+            className="font-display text-lg font-bold tracking-wide text-white whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors py-2"
           >
             Сервер 304
           </a>
@@ -73,9 +88,10 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Live search + PDF download CTA */}
-          <div className="flex items-center gap-2.5 flex-1 lg:flex-initial justify-end min-w-0">
-            <div className="relative flex-1 max-w-[240px] sm:max-w-[260px] lg:w-56">
+          {/* Zone 3: Search + PDF download CTA */}
+          <div className="flex items-center gap-2 sm:gap-2.5 justify-end min-w-0">
+            {/* Desktop / Tablet inline search */}
+            <div className="relative hidden sm:block sm:w-56">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
@@ -86,42 +102,92 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Поиск по правилам..."
                 aria-label="Поиск по ключевым словам в правилах"
-                className="h-9 w-full rounded-lg border border-slate-700/80 bg-[#1E293B] pl-8 pr-8 text-xs sm:text-sm text-slate-100 placeholder:text-slate-400 focus:border-amber-500/70 focus:outline-none focus:ring-2 focus:ring-amber-500/25"
+                className="h-10 w-full rounded-lg border border-slate-700/80 bg-[#1E293B] pl-8 pr-8 text-sm text-slate-100 placeholder:text-slate-400 focus:border-amber-500/70 focus:outline-none focus:ring-2 focus:ring-amber-500/25"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Очистить поиск"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-slate-400 hover:text-white cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
 
+            {/* Mobile 44x44 search trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((prev) => !prev)}
+              aria-expanded={mobileSearchOpen}
+              aria-label={mobileSearchOpen ? 'Скрыть поиск' : 'Открыть поиск по правилам'}
+              className={`sm:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                mobileSearchOpen || searchQuery
+                  ? 'border-amber-500/70 bg-amber-500/15 text-amber-300'
+                  : 'border-slate-700/80 bg-[#1E293B] text-slate-200 hover:text-white'
+              }`}
+            >
+              {mobileSearchOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Search className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
             <a
               href={FULL_RULES_PDF_URL}
               download={FULL_RULES_PDF_FILENAME}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="inline-flex h-11 sm:h-10 items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 text-xs sm:text-sm font-semibold text-slate-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
-              <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Свод PDF</span>
               <span className="sm:hidden">PDF</span>
             </a>
           </div>
         </div>
 
-        {/* Mobile/tablet horizontal quick-jump strip (compact so total sticky height <= 92px) */}
+        {/* Mobile expandable search row */}
+        {mobileSearchOpen && (
+          <div className="sm:hidden border-t border-slate-800/70 py-2">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                ref={mobileInputRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Поиск: караван, плитка, KOS, суббота..."
+                aria-label="Поиск по ключевым словам в правилах"
+                className="h-11 w-full rounded-lg border border-slate-700/80 bg-[#1E293B] pl-9 pr-11 text-base text-slate-100 placeholder:text-slate-400 focus:border-amber-500/70 focus:outline-none focus:ring-2 focus:ring-amber-500/25"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  aria-label="Очистить поиск"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Mobile/tablet horizontal quick-jump strip with comfortable 40px tap height */}
         <nav
           aria-label="Быстрые разделы"
-          className="flex lg:hidden items-center gap-4 overflow-x-auto border-t border-slate-800/70 py-2 text-xs font-medium text-slate-300 no-scrollbar"
+          className="flex lg:hidden items-center gap-2 overflow-x-auto border-t border-slate-800/70 py-1.5 text-xs font-medium text-slate-300 no-scrollbar"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors"
+              className="inline-flex min-h-[36px] items-center rounded-md px-2.5 whitespace-nowrap shrink-0 hover:bg-slate-800/70 hover:text-amber-400 transition-colors"
             >
               {link.label}
             </a>
@@ -143,8 +209,8 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
               </p>
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
-                className="text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap"
+                onClick={handleCloseSearch}
+                className="min-h-[36px] px-2 text-xs font-medium text-slate-400 hover:text-white cursor-pointer whitespace-nowrap"
               >
                 Закрыть поиск
               </button>
@@ -172,8 +238,8 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
                     <div className="flex items-center justify-end pt-1">
                       <a
                         href={`#${item.sectionId}`}
-                        onClick={() => onSearchChange('')}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
+                        onClick={handleCloseSearch}
+                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
                       >
                         <span>Перейти к разделу</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -189,8 +255,8 @@ export function StickyNav({ searchQuery, onSearchChange }: StickyNavProps) {
                 </p>
                 <button
                   type="button"
-                  onClick={() => onSearchChange('')}
-                  className="rounded-lg border border-slate-600 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={handleCloseSearch}
+                  className="min-h-[40px] rounded-lg border border-slate-600 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Сбросить фильтр
                 </button>

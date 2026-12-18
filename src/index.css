@@ -9,9 +9,16 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6.75rem;
     background-color: #0F172A;
     color: #F1F5F9;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 4.75rem;
+    }
   }
 
   h1, h2, .font-display {
@@ -21,6 +28,16 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Hide horizontal scrollbar on compact mobile anchor strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle tactical grid pattern for Hero backdrop */

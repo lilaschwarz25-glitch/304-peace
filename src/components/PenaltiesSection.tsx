@@ -34,8 +34,8 @@ function SeverityIndicator({
 
 export function PenaltiesSection() {
   return (
-    <section id="penalties" className="py-12 sm:py-16 border-t border-slate-800/80">
-      <div className="mb-8 max-w-3xl">
+    <section id="penalties" className="py-10 sm:py-16 border-t border-slate-800/80">
+      <div className="mb-6 sm:mb-8 max-w-3xl">
         <p className="font-mono text-xs font-medium tracking-wider text-red-400">
           Ответственность и высшая мера · Разделы 7 и 12
         </p>
@@ -47,8 +47,27 @@ export function PenaltiesSection() {
         </p>
       </div>
 
-      {/* Table 2: Responsibility Grid */}
-      <div className="overflow-x-auto rounded-xl border border-slate-700/70 bg-[#1E293B]">
+      {/* Mobile Card List (< md) — zero horizontal scrolling */}
+      <div className="grid gap-3 md:hidden">
+        {PENALTY_TABLE.map((row) => (
+          <article
+            key={row.id}
+            className="rounded-xl border border-slate-700/70 bg-[#1E293B] p-4 space-y-2.5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-semibold text-slate-400 tabular-nums">
+                {row.clause}
+              </span>
+              <SeverityIndicator severity={row.severity} label={row.severityLabel} />
+            </div>
+            <h3 className="text-base font-bold text-white leading-snug">{row.violation}</h3>
+            <p className="text-sm leading-relaxed text-slate-300">{row.punishment}</p>
+          </article>
+        ))}
+      </div>
+
+      {/* Desktop / Tablet Table (md+) */}
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-700/70 bg-[#1E293B]">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-slate-700/80 bg-[#0F172A]/80 text-xs font-semibold text-slate-400">
@@ -80,7 +99,7 @@ export function PenaltiesSection() {
       </div>
 
       {/* KOS Memo & Appeal Guarantees */}
-      <div className="mt-6 rounded-xl border border-red-500/35 bg-[#1E293B] p-6 sm:p-7">
+      <div className="mt-6 rounded-xl border border-red-500/35 bg-[#1E293B] p-5 sm:p-7">
         <div>
           <p className="font-mono text-xs text-red-400 font-semibold">
             Важная памятка по KOS-листу · {KOS_MEMO.clauses}

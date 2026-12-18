@@ -7,8 +7,8 @@ export function ConflictAlgorithmsSection() {
   const currentStep = ROBBERY_STEPS[activeStepIndex];
 
   return (
-    <section id="duels" className="py-12 sm:py-16 border-t border-slate-800/80">
-      <div className="mb-8 max-w-3xl">
+    <section id="duels" className="py-10 sm:py-16 border-t border-slate-800/80">
+      <div className="mb-6 sm:mb-8 max-w-3xl">
         <p className="font-mono text-xs font-medium tracking-wider text-blue-400">
           Алгоритмы действий · Раздел 4
         </p>
@@ -20,9 +20,9 @@ export function ConflictAlgorithmsSection() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 items-stretch">
         {/* Situation A: Robbery 4-step interactive algorithm */}
-        <article className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-6 sm:p-7">
+        <article className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-7">
           <div>
             <div>
               <div className="flex items-center gap-2 text-xs text-blue-400">
@@ -51,7 +51,7 @@ export function ConflictAlgorithmsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveStepIndex(idx)}
-                    className={`flex flex-col items-start rounded-lg border px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                    className={`flex min-h-[52px] flex-col items-start justify-center rounded-lg border px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
                       isActive
                         ? 'border-blue-500/80 bg-blue-500/15 text-white'
                         : 'border-slate-700/80 bg-slate-900/40 text-slate-300 hover:border-slate-600 hover:text-white'
@@ -95,17 +95,19 @@ export function ConflictAlgorithmsSection() {
                     <button
                       type="button"
                       onClick={() => setActiveStepIndex(idx)}
-                      className={`w-full flex items-baseline gap-3 rounded-lg px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+                      className={`w-full min-h-[44px] flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 rounded-lg px-3 py-2.5 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-slate-800/90 text-white'
                           : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'
                       }`}
                     >
-                      <span className="font-mono font-semibold text-blue-400 shrink-0 tabular-nums">
-                        0{item.step}.
-                      </span>
-                      <span className="font-medium text-slate-200 shrink-0">{item.title}:</span>
-                      <span className="truncate">{item.description}</span>
+                      <div className="flex items-baseline gap-2 shrink-0">
+                        <span className="font-mono font-semibold text-blue-400 tabular-nums">
+                          0{item.step}.
+                        </span>
+                        <span className="font-medium text-slate-200">{item.title}:</span>
+                      </div>
+                      <span className="line-clamp-2 sm:truncate">{item.description}</span>
                     </button>
                   </li>
                 );
@@ -115,7 +117,7 @@ export function ConflictAlgorithmsSection() {
         </article>
 
         {/* Situation B: 1v1 Duel card */}
-        <article className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-6 sm:p-7">
+        <article className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-7">
           <div>
             <div className="flex items-start justify-between gap-3">
               <div>

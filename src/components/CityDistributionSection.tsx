@@ -10,8 +10,8 @@ export function CityDistributionSection() {
     CITY_DISTRIBUTION_TABLE[0];
 
   return (
-    <section id="cities" className="py-12 sm:py-16 border-t border-slate-800/80">
-      <div className="mb-8 max-w-3xl">
+    <section id="cities" className="py-10 sm:py-16 border-t border-slate-800/80">
+      <div className="mb-6 sm:mb-8 max-w-3xl">
         <p className="font-mono text-xs font-medium tracking-wider text-amber-400">
           Территории и города · Раздел 3
         </p>
@@ -23,10 +23,10 @@ export function CityDistributionSection() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12 items-start">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 items-start">
         {/* Left column: Key City Rules & Level 1 Duel rules */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-xl border border-slate-700/70 bg-[#1E293B] p-6">
+          <div className="rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-6">
             <div className="flex items-center gap-2 text-xs text-amber-400">
               <CalendarClock className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="font-semibold">Ключевые правила владения</span>
@@ -50,7 +50,7 @@ export function CityDistributionSection() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-700/70 bg-[#1E293B] p-6">
+          <div className="rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-6">
             <div className="flex items-center gap-2 text-xs text-blue-400">
               <Castle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="font-semibold">Дуэли за города 1-го уровня</span>
@@ -85,7 +85,7 @@ export function CityDistributionSection() {
         </div>
 
         {/* Right column: Interactive Rank Picker & Table 1 */}
-        <div className="lg:col-span-7 rounded-xl border border-slate-700/70 bg-[#1E293B] p-6">
+        <div className="lg:col-span-7 rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-6">
           <div>
             <p className="font-mono text-xs text-slate-400">Таблица 1 · п. 3.1.2</p>
             <h3 className="mt-1 text-lg sm:text-xl font-bold text-white">
@@ -107,7 +107,7 @@ export function CityDistributionSection() {
                     type="button"
                     onClick={() => setSelectedRank(rank)}
                     aria-pressed={isSelected}
-                    className={`h-10 rounded-lg border font-mono text-sm font-semibold tabular-nums transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                    className={`h-11 sm:h-10 rounded-lg border font-mono text-sm font-semibold tabular-nums transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                       isSelected
                         ? 'border-amber-400 bg-amber-500 text-slate-950'
                         : 'border-slate-700 bg-[#0F172A]/70 text-slate-300 hover:border-slate-500 hover:text-white'
@@ -144,12 +144,12 @@ export function CityDistributionSection() {
 
           {/* Full distribution table */}
           <div className="mt-5 overflow-x-auto rounded-xl border border-slate-700/80">
-            <table className="w-full text-left text-sm border-collapse">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-slate-700/80 bg-[#0F172A]/80 text-xs font-semibold text-slate-400">
-                  <th className="px-4 py-3">Место в рейтинге</th>
-                  <th className="px-4 py-3">Закреплённые города</th>
-                  <th className="px-4 py-3 text-right">Всего</th>
+                  <th className="px-3 py-3 sm:px-4">Место</th>
+                  <th className="px-3 py-3 sm:px-4">Закреплённые города</th>
+                  <th className="px-3 py-3 sm:px-4 text-right">Всего</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800">
@@ -165,13 +165,13 @@ export function CityDistributionSection() {
                           : 'bg-[#1E293B] text-slate-300 hover:bg-slate-800/70'
                       }`}
                     >
-                      <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap tabular-nums">
+                      <td className="px-3 py-3 sm:px-4 font-mono font-semibold whitespace-nowrap tabular-nums">
                         {row.rankLabel}
                       </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-amber-300 tabular-nums">
+                      <td className="px-3 py-3 sm:px-4 font-mono font-semibold text-amber-300 tabular-nums">
                         {row.cities.join(', ')}
                       </td>
-                      <td className="px-4 py-3 font-mono text-right text-slate-400 tabular-nums">
+                      <td className="px-3 py-3 sm:px-4 font-mono text-right text-slate-400 tabular-nums">
                         {row.cities.length}
                       </td>
                     </tr>

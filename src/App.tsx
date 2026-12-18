@@ -55,41 +55,42 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
 
   return (
-    <div id="top" className="min-h-screen bg-[#0F172A] text-slate-100">
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#0F172A] text-slate-100">
       <StickyNav searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Block 1: Hero + Core Principle + Lolka Council CTA + 3 Key Pillars */}
-        <section className="relative py-12 sm:py-16 lg:py-20">
+        <section className="relative py-8 sm:py-16 lg:py-20">
           <div className="tactical-grid pointer-events-none absolute inset-x-0 top-0 h-80 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
-          <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs sm:text-sm font-medium tracking-wider text-amber-400">
                 Единый свод · 14 разделов · Для всех альянсов
               </p>
 
-              <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
+              <h1 className="mt-2.5 sm:mt-3 font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
                 ПРАВИЛА СЕРВЕРА 304
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p className="mt-3 sm:mt-4 max-w-2xl text-sm sm:text-lg text-slate-300 leading-relaxed">
                 Проект единого соглашения для рассмотрения и утверждения лидерами ТОП-альянсов сервера 304.
               </p>
 
               {/* Primary Download CTA */}
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
                 <a
                   href={FULL_RULES_PDF_URL}
                   download={FULL_RULES_PDF_FILENAME}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-3 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 sm:px-6 py-3 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <FileDown className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>Скачать полный свод правил (PDF, 14 разделов)</span>
+                  <span className="sm:hidden">Скачать свод правил (PDF, 14 разд.)</span>
+                  <span className="hidden sm:inline">Скачать полный свод правил (PDF, 14 разделов)</span>
                 </a>
                 <a
                   href="#bans"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-700 bg-[#1E293B] px-5 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors whitespace-nowrap"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-xl border border-slate-700 bg-[#1E293B] px-5 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors whitespace-nowrap"
                 >
                   Перейти к запретам
                 </a>
@@ -97,7 +98,7 @@ export default function App() {
             </div>
 
             {/* Main Principle Callout */}
-            <aside className="lg:col-span-5 rounded-xl border border-amber-500/40 bg-[#1E293B] p-6">
+            <aside className="lg:col-span-5 rounded-xl border border-amber-500/40 bg-[#1E293B] p-5 sm:p-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
                 <Scale className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Главный принцип</span>
@@ -168,8 +169,8 @@ export default function App() {
         </section>
 
         {/* Block 2: Red Zone — 5 Main Server Bans */}
-        <section id="bans" className="py-12 sm:py-16 border-t border-slate-800/80">
-          <div className="mb-8 max-w-3xl">
+        <section id="bans" className="py-10 sm:py-16 border-t border-slate-800/80">
+          <div className="mb-6 sm:mb-8 max-w-3xl">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-red-400">
               <Ban className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Красная зона · Строгие запреты</span>
@@ -182,14 +183,14 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
             {RED_ZONE_BANS.map((ban, index) => {
               const Icon = BAN_ICONS[index] ?? Ban;
               const spanClass = index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
               return (
                 <article
                   key={ban.id}
-                  className={`${spanClass} flex flex-col justify-between rounded-xl border border-red-500/30 bg-[#1E293B] p-6 hover:border-red-500/50 transition-colors`}
+                  className={`${spanClass} flex flex-col justify-between rounded-xl border border-red-500/30 bg-[#1E293B] p-5 sm:p-6 hover:border-red-500/50 transition-colors`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -224,8 +225,8 @@ export default function App() {
         <CityDistributionSection />
 
         {/* Block 5: Server Governance & Complaint Cabinet */}
-        <section id="governance" className="py-12 sm:py-16 border-t border-slate-800/80">
-          <div className="mb-8 max-w-3xl">
+        <section id="governance" className="py-10 sm:py-16 border-t border-slate-800/80">
+          <div className="mb-6 sm:mb-8 max-w-3xl">
             <p className="font-mono text-xs font-medium tracking-wider text-amber-400">
               Управление и дипломатия · Разделы 2, 10, 11
             </p>
@@ -237,7 +238,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3 items-stretch">
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-3 items-stretch">
             {GOVERNANCE_CARDS.map((card, index) => {
               const Icon = GOVERNANCE_ICONS[index] ?? Users;
               const style = GOVERNANCE_ACCENT_STYLES[card.accent];
@@ -245,7 +246,7 @@ export default function App() {
               return (
                 <article
                   key={card.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-6"
+                  className="flex flex-col justify-between rounded-xl border border-slate-700/70 bg-[#1E293B] p-5 sm:p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -293,9 +294,9 @@ export default function App() {
         <PenaltiesSection />
 
         {/* Block 7: Footer, Full Document Download & Lolka Council Block (Bottom) */}
-        <footer className="py-12 sm:py-16 border-t border-slate-800/80 space-y-6">
-          <div className="rounded-2xl border border-amber-500/40 bg-[#1E293B] p-6 sm:p-10">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <footer className="py-10 sm:py-16 border-t border-slate-800/80 space-y-5 sm:space-y-6">
+          <div className="rounded-2xl border border-amber-500/40 bg-[#1E293B] p-5 sm:p-10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
               <div className="max-w-2xl">
                 <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
                   <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -309,14 +310,15 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="shrink-0">
+              <div className="shrink-0 w-full lg:w-auto">
                 <a
                   href={FULL_RULES_PDF_URL}
                   download={FULL_RULES_PDF_FILENAME}
-                  className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <FileDown className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>Скачать полный Единый свод правил сервера 304 (PDF)</span>
+                  <span className="sm:hidden">Скачать полный свод (PDF)</span>
+                  <span className="hidden sm:inline">Скачать полный Единый свод правил сервера 304 (PDF)</span>
                 </a>
               </div>
             </div>
@@ -324,7 +326,7 @@ export default function App() {
 
           <LolkaCouncilBlock id="council-bottom" />
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
             <p>Сервер 304 · Единый свод правил взаимодействия игроков и альянсов</p>
             <div className="flex flex-wrap items-center gap-4">
               <a href="#bans" className="hover:text-slate-200 transition-colors">
